@@ -4,12 +4,10 @@ An alternative setup with `dnsmasq` and `nginx`.
 Installing the dnsmasq local resolver and configure it to consistently resolve .dev domains to 127.0.0.1.
 
 1. Install `dnsmasq`
-
 2. Configure `/etc/resolv.conf`
 ```
 nameserver 127.0.0.1
 ```
-
 3. Configure `/etc/dnsmasq.conf`
 ```
 address=/dev/127.0.0.1
@@ -20,7 +18,6 @@ resolv-file=/path/to/old/resolv.conf
 
 # nginx
 1. Install nginx
-
 2. Modify `/etc/nginx/nginx.conf` to include:
 ```
 http {
@@ -28,7 +25,6 @@ http {
   include /etc/nginx/prax_proxy
 }
 ```
-
 3. Create `/etc/nginx/prax_proxy`
 ```
 server {
