@@ -3,12 +3,14 @@ An alternative setup with `dnsmasq` and `nginx`.
 # dnsmasq
 Installing the dnsmasq local resolver and configure it to consistently resolve .dev domains to 127.0.0.1.
 
-1. Install `dnsmasq`
-2. Configure `/etc/resolv.conf`
+- Install `dnsmasq`
+
+- Configure `/etc/resolv.conf`
 ```
 nameserver 127.0.0.1
 ```
-3. Configure `/etc/dnsmasq.conf`
+
+- Configure `/etc/dnsmasq.conf`
 ```
 address=/dev/127.0.0.1
 listen-address=127.0.0.1
@@ -17,15 +19,19 @@ resolv-file=/path/to/old/resolv.conf
 ```
 
 # nginx
-1. Install nginx
-2. Modify `/etc/nginx/nginx.conf` to include:
+Use nginx to proxy port 80 for dev domains to prax.
+
+- Install nginx
+
+- Modify `/etc/nginx/nginx.conf` to include:
 ```
 http {
   # prax proxy
   include /etc/nginx/prax_proxy
 }
 ```
-3. Create `/etc/nginx/prax_proxy`
+
+- Create `/etc/nginx/prax_proxy`
 ```
 server {
     listen  80;
