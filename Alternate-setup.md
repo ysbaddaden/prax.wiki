@@ -46,3 +46,6 @@ server {
     }
 }
 ```
+
+# Prax
+Run prax like usually with `prax start`
