@@ -27,6 +27,7 @@ http {
   # prax proxy
   include /etc/nginx/prax_proxy
 }
+```
 
 3. Create `/etc/nginx/prax_proxy`
 ```
