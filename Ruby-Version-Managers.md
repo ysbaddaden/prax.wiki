@@ -24,3 +24,14 @@ cd $PWD
 ```
 
 Read more in [#77](https://github.com/ysbaddaden/prax/issues/77) and [#91](https://github.com/ysbaddaden/prax/issues/91).
+
+## [ry](https://github.com/jneen/ry/)
+
+Create a `.praxconfig` file in your `$HOME` with the following contents, then restart Prax:
+
+```sh
+export PATH="$HOME/.local/bin:$PATH"
+eval "$(ry setup)"
+```
+
+You'll also have to configure each project using `ry setup $MY_RUBY > .praxrc`
