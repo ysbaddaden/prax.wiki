@@ -23,7 +23,9 @@ source "$rvm_path/scripts/rvm"
 cd $PWD
 ```
 
-Read more in [#77](https://github.com/ysbaddaden/prax/issues/77) and [#91](https://github.com/ysbaddaden/prax/issues/91).
+You'll also have to configure each project using `rvm env > .praxrc`
+
+Read more in [#36](https://github.com/ysbaddaden/prax/issues/36), [#77](https://github.com/ysbaddaden/prax/issues/77) and [#91](https://github.com/ysbaddaden/prax/issues/91). You may also be interested by the [rvm](https://github.com/ysbaddaden/prax/branches/rvm) branch.
 
 ## [ry](https://github.com/jneen/ry/)
 
