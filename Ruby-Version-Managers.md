@@ -4,6 +4,15 @@ Please take note that Ruby uses `bash` to start itself and your Rack application
 
 Most of the time, just following the `bash` instructions for your version manager is enough.
 
+## [chruby](https://github.com/postmodern/chruby)
+
+Create a `.praxconfig` file in your `$HOME` with the following contents, then restart Prax:
+
+```sh
+source /usr/local/share/chruby/chruby.sh
+source /usr/local/share/chruby/auto.sh
+```
+
 ## [rbenv](https://github.com/sstephenson/rbenv)
 
 Create a `.praxconfig` file in your `$HOME` with the following contents, then restart Prax:
