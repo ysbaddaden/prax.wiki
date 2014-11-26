@@ -27,12 +27,28 @@ eval "$(rbenv init -)"
 Create a `.praxconfig` file in your `$HOME` with the following contents, then restart Prax:
 
 ```sh
-export rvm_path="$HOME/.rvm/"
-source "$rvm_path/scripts/rvm"
-cd $PWD
-```
+# detect `$rvm_path`
+if [ -z "${rvm_path:-}" ] && [ -x "${HOME:-}/.rvm/bin/rvm" ]
+then rvm_path="${HOME:-}/.rvm"
+fi
+if [ -z "${rvm_path:-}" ] && [ -x "/usr/local/rvm/bin/rvm" ]
+then rvm_path="/usr/local/rvm"
+fi
 
-You'll also have to configure each project using `rvm env > .praxrc`
+# load environment of current project ruby
+if
+  [ -n "${rvm_path:-}" ] &&
+  [ -x "${rvm_path:-}/bin/rvm" ] &&
+  rvm_project_environment=`"${rvm_path:-}/bin/rvm" . do rvm env --path 2>/dev/null` &&
+  [ -n "${rvm_project_environment:-}" ] &&
+  [ -s "${rvm_project_environment:-}" ]
+then
+  echo "RVM loading: ${rvm_project_environment:-}"
+  \. "${rvm_project_environment:-}"
+else
+  echo "RVM project not found at: $PWD"
+fi
+```
 
 Read more in [#36](https://github.com/ysbaddaden/prax/issues/36), [#77](https://github.com/ysbaddaden/prax/issues/77) and [#91](https://github.com/ysbaddaden/prax/issues/91). You may also be interested by the [rvm](https://github.com/ysbaddaden/prax/branches/rvm) branch.
 
