@@ -4,6 +4,7 @@ To speed this up, you can position Prax ahead of public DNS in your resolution c
 ```
 hosts: files mdns4_minimal [NOTFOUND=return] prax dns mdns4
 ```
+(_NB: as of **v0.1.0** this is done by default as part of the Prax installation_)
 
 This will dramatically speed up the DNS resolution of *.dev hostnames.
 
