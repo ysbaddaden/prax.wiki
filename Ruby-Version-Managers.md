@@ -62,3 +62,16 @@ eval "$(ry setup)"
 ```
 
 You'll also have to configure each project using `ry setup $MY_RUBY > .praxrc`
+
+## [asdf](https://github.com/asdf-vm/asdf)
+
+To use the default Ruby version you have set in your `$HOME/.tool-versions` you can symlink it to the directory prax runs in:
+
+```sh
+sudo ln -s ~/.tool-versions /opt/prax/.tool-versions
+```
+Alternatively, you can specify a custom Ruby version for prax by creating a `.tool-versions` file with the Ruby version you want to use:
+
+```sh
+sudo echo "ruby 2.3.0" > /opt/prax/.tool-versions
+```
